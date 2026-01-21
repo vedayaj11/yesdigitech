@@ -1,0 +1,240 @@
+# YesDigitech App - Repository-Level Cursor Rules
+
+## Project Overview
+This is a React 18.2 + TypeScript frontend application built with Create React App (react-scripts) and Tailwind CSS. The application is a website built from Figma design.
+
+## Core Technology Stack
+- **Framework**: React 18.2 with TypeScript
+- **Build Tool**: Create React App (react-scripts 5.0.1)
+- **Styling**: Tailwind CSS 3.3+
+- **Routing**: React Router v6
+- **Linting**: ESLint with React App configuration
+
+## General Coding Principles
+
+### TypeScript Guidelines
+- Always use TypeScript for type safety - avoid `any` types when possible
+- Define proper interfaces/types for all props, function parameters, and return types
+- Use union types for restricted values (e.g., `type ButtonVariant = "primary" | "secondary"`)
+- Prefer `interface` for object shapes, `type` for unions and intersections
+- Export types/interfaces from dedicated type files when shared across components
+- Use type assertions sparingly and only when necessary
+
+### React Best Practices
+- Use functional components exclusively - no class components
+- Prefer hooks over lifecycle methods
+- Use `React.memo` for expensive components that receive stable props
+- Extract custom hooks for reusable logic (place in `src/hooks/` if created)
+- Keep components small and focused - single responsibility principle
+- Always handle loading and error states appropriately
+
+### Component Structure
+```typescript
+// Component file structure
+import React, { useState, useEffect } from "react";
+import { Component } from "./Component";
+import { useCustomHook } from "../hooks/useCustomHook";
+import type { ComponentProps } from "../types/component";
+
+interface ComponentProps {
+  // Props definition
+}
+
+export const Component: React.FC<ComponentProps> = ({ prop1, prop2 }) => {
+  // Hooks
+  const [state, setState] = useState();
+  
+  // Effects
+  useEffect(() => {
+    // Effect logic
+  }, []);
+  
+  // Handlers
+  const handleAction = () => {
+    // Handler logic
+  };
+  
+  // Render
+  return (
+    <div>
+      {/* JSX */}
+    </div>
+  );
+};
+```
+
+### File and Folder Naming Conventions
+- **Components**: PascalCase (e.g., `Header.tsx`, `Footer.tsx`)
+- **Services**: camelCase with suffix `Service.ts` (e.g., `apiService.ts`, `dataService.ts`)
+- **Hooks**: camelCase with `use` prefix (e.g., `useToggle.ts`, `useWindowSize.ts`)
+- **Types**: PascalCase (e.g., `types/index.ts` contains `User`, `Product` types)
+- **Utilities**: camelCase (e.g., `utils.ts`, `helpers.ts`)
+- **Pages**: PascalCase matching route name (e.g., `HomePage.tsx`, `AboutPage.tsx`)
+- **Contexts**: PascalCase with `Context` suffix (e.g., `AuthContext.tsx`)
+
+### Import Organization
+1. React and React-related imports
+2. Third-party library imports
+3. Internal imports (use relative paths):
+   - `./Component` - Same directory
+   - `../components/Component` - Parent directory
+   - `../../utils/helper` - Two levels up
+
+Example:
+```typescript
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "../components/Button";
+import { fetchData } from "../services/apiService";
+import type { Data } from "../types";
+```
+
+### Styling Guidelines
+- Use Tailwind CSS utility classes for styling
+- Avoid inline styles unless absolutely necessary
+- Use CSS modules or Tailwind classes consistently
+- Follow mobile-first responsive design principles
+- Use Tailwind's responsive breakpoints: `sm:`, `md:`, `lg:`, `xl:`, `2xl:`
+- Customize Tailwind config in `tailwind.config.js` for project-specific values
+
+### State Management Patterns
+- **Local Component State**: Use `useState` for component-specific state
+- **Global State**: Use React Context for shared state across components
+- **Derived State**: Use `useMemo` for expensive computations
+- **Side Effects**: Use `useEffect` with proper dependency arrays
+
+### Error Handling
+- Always handle errors in async operations (try/catch)
+- Display user-friendly error messages
+- Log errors appropriately for debugging
+- Use error boundaries for critical sections (if needed)
+
+### Performance Optimization
+- Use `React.memo` for components that re-render frequently
+- Implement `useMemo` for expensive computations
+- Use `useCallback` for functions passed as props to memoized components
+- Lazy load routes using `React.lazy()` and `Suspense`
+- Optimize images and assets
+
+### Accessibility (a11y)
+- Use semantic HTML elements
+- Provide proper ARIA labels for interactive elements
+- Ensure keyboard navigation works for all interactive elements
+- Maintain proper focus management
+- Use sufficient color contrast ratios
+- Test with screen readers when implementing new features
+
+### Testing Considerations
+- Write unit tests for utility functions
+- Write component tests using React Testing Library (if configured)
+- Test error states and edge cases
+- Ensure components are accessible and keyboard navigable
+
+### API Integration (if applicable)
+- All API calls should be in service files under `src/services/`
+- Handle loading, error, and success states properly
+- Implement proper error handling and user feedback
+- Use TypeScript interfaces for request/response types
+
+### Security Best Practices
+- Never commit sensitive data (API keys, tokens, passwords)
+- Use environment variables for configuration (via `process.env.REACT_APP_*`)
+- Validate and sanitize user inputs
+- Use HTTPS for all API communications
+- Implement proper authentication checks if needed
+
+## Project-Specific Patterns
+
+### Component Organization
+- Feature-based organization in `src/components/`
+- Page components in `src/pages/`
+- Shared layout components in `src/components/`
+
+### Environment Configuration
+- Use `process.env.REACT_APP_*` for environment variables
+- Never access `process.env` directly in components (create config utilities)
+- Define all environment variables in `.env` files
+
+## Code Quality Standards
+- Follow ESLint rules (configured via react-app)
+- Run `npm run test` before committing (if tests are set up)
+- Fix all linting errors before submitting PRs
+- Write self-documenting code with clear variable and function names
+- Add comments for complex logic or business rules
+- Keep functions small and focused (single responsibility)
+
+## Git and Version Control
+- Create feature branches following naming convention
+- Write clear, descriptive commit messages
+- Use atomic commits (one logical change per commit)
+- Reference issue numbers in commit messages when applicable
+
+## Documentation
+- Update README.md when adding new features or changing setup
+- Document complex components and utilities with JSDoc comments
+- Keep API documentation up to date
+- Document environment variables and configuration changes
+
+## Build and Deployment
+- Run `npm run build` to test production builds locally
+- Ensure all TypeScript errors are resolved before building
+- Verify environment variables are properly configured
+- Check for console errors and warnings
+
+## Common Patterns to Follow
+
+### Custom Hooks
+```typescript
+// hooks/useCustomHook.ts
+import { useState, useEffect } from "react";
+
+export const useCustomHook = (dependency: string) => {
+  const [state, setState] = useState<StateType>();
+  
+  useEffect(() => {
+    // Effect logic
+  }, [dependency]);
+  
+  return { state, setState };
+};
+```
+
+### Service Functions
+```typescript
+// services/apiService.ts
+import type { RequestType, ResponseType } from "../types";
+
+export const fetchData = async (
+  params: RequestType
+): Promise<ResponseType> => {
+  try {
+    const response = await fetch("/api/endpoint", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(params),
+    });
+    
+    if (!response.ok) {
+      throw new Error("Failed to fetch data");
+    }
+    
+    return await response.json();
+  } catch (error) {
+    console.error("Error fetching data:", error);
+    throw error;
+  }
+};
+```
+
+## When Creating New Features
+1. Create a new branch following naming conventions
+2. Set up proper TypeScript types/interfaces
+3. Create reusable components when possible
+4. Add proper error handling
+5. Implement loading states
+6. Add accessibility attributes
+7. Write/update tests as needed
+8. Update documentation
+9. Run linting and fix errors
+10. Test in development and production builds
+

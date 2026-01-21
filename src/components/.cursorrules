@@ -1,0 +1,314 @@
+# Components Folder - Specific Rules
+
+This file supplements the repository-level rules with component-specific guidelines for the `src/components/` directory.
+
+## Component File Structure
+
+All component files should follow this structure:
+
+```typescript
+// 1. React and React-related imports
+import React, { useState, useEffect } from "react";
+
+// 2. Third-party library imports
+import { useNavigate } from "react-router-dom";
+
+// 3. Internal imports (components, hooks, services, types)
+import { Button } from "./Button";
+import { useCustomHook } from "../hooks/useCustomHook";
+import { fetchData } from "../services/apiService";
+import type { ComponentProps } from "../types";
+
+// 4. Props interface definition
+interface ComponentNameProps {
+  // Required props first
+  requiredProp: string;
+  // Optional props with default values noted
+  optionalProp?: number;
+  // Event handlers
+  onAction?: (value: string) => void;
+  // Children
+  children?: React.ReactNode;
+  // Component-specific props
+  variant?: "default" | "outline" | "ghost";
+}
+
+// 5. Component implementation
+export const ComponentName: React.FC<ComponentNameProps> = ({
+  requiredProp,
+  optionalProp = 0,
+  onAction,
+  children,
+  variant = "default",
+}) => {
+  // Hooks (state, effects, context, etc.)
+  const [state, setState] = useState<string>("");
+  
+  // Effects
+  useEffect(() => {
+    // Effect logic
+  }, [dependency]);
+  
+  // Event handlers
+  const handleAction = () => {
+    if (onAction) {
+      onAction("value");
+    }
+  };
+  
+  // Early returns for conditional rendering
+  if (!requiredProp) {
+    return null;
+  }
+  
+  // Render
+  return (
+    <div className="component-wrapper">
+      {children}
+    </div>
+  );
+};
+```
+
+## Component Organization
+
+### Component Splitting Guidelines
+
+Split a component when:
+- Component exceeds 300 lines
+- Component has multiple distinct responsibilities
+- Component can be reused in other contexts
+- Component has complex nested logic that can be extracted
+
+### Component Composition
+
+- **Prefer composition over inheritance**
+- Extract reusable UI patterns into separate components
+- Use render props or children patterns for flexibility
+- Keep components focused on a single responsibility
+
+### Component Naming
+
+- Use PascalCase for component names (e.g., `Header`, `Footer`, `Hero`)
+- Use descriptive names that indicate purpose
+- Match component name to file name
+- For compound components, use namespace pattern:
+  ```typescript
+  export const Dialog = { ... };
+  Dialog.Root = DialogRoot;
+  Dialog.Trigger = DialogTrigger;
+  ```
+
+## Props Interface Patterns
+
+### Required vs. Optional Props
+
+```typescript
+interface ComponentProps {
+  // Required props first (no ?)
+  id: string;
+  title: string;
+  
+  // Optional props (with ?)
+  description?: string;
+  
+  // Optional with default value - note in JSDoc
+  /**
+   * @default "default"
+   */
+  variant?: "default" | "outline";
+}
+```
+
+### Event Handler Props
+
+- Use `on` prefix for event handlers
+- Provide proper TypeScript types
+- Make handlers optional unless required
+
+```typescript
+interface ComponentProps {
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  onSubmit?: (data: FormData) => void | Promise<void>;
+  onChange?: (value: string) => void;
+}
+```
+
+### Children Props
+
+- Use `React.ReactNode` for flexible children
+- Provide specific types if needed (e.g., `React.ReactElement`)
+
+```typescript
+interface ComponentProps {
+  children?: React.ReactNode;
+  // OR for specific children
+  header?: React.ReactElement;
+  footer?: React.ReactElement;
+}
+```
+
+## State Management in Components
+
+### Local State
+- Use `useState` for component-specific state
+- Initialize state with appropriate defaults
+- Use proper TypeScript types for state
+
+### Derived State
+- Use `useMemo` for expensive computations
+- Use `useCallback` for stable function references passed as props
+
+### Context Usage
+- Access context via custom hooks when available
+- Handle undefined context gracefully
+- Don't create new contexts unnecessarily - check if existing context works
+
+## Styling Guidelines
+
+### Tailwind CSS Usage
+- Use utility classes for styling
+- Group related utility classes logically
+- Use responsive breakpoints appropriately
+- Leverage Tailwind's spacing scale
+
+### Component Variants
+- Define variants using conditional classes
+- Use `clsx` or similar utility for conditional classes if needed
+- Keep variant logic simple
+
+### Conditional Styling
+- Use conditional classes for dynamic styling
+- Keep complex conditional logic readable
+
+```typescript
+<div className={`
+  base-classes
+  ${variant === "outline" ? "outline-classes" : ""}
+  ${isDisabled ? "disabled-classes" : ""}
+`} />
+```
+
+## Component Documentation
+
+### JSDoc Comments
+
+Add JSDoc comments for:
+- Complex components with multiple responsibilities
+- Components with non-obvious prop usage
+- Components that need usage examples
+
+```typescript
+/**
+ * Header component for displaying navigation and branding.
+ * 
+ * @example
+ * ```tsx
+ * <Header
+ *   logo="/logo.png"
+ *   onNavigate={(path) => navigate(path)}
+ * />
+ * ```
+ */
+export const Header: React.FC<HeaderProps> = ({ ... }) => {
+  // ...
+};
+```
+
+## Performance Optimization
+
+### Memoization
+- Use `React.memo` for components that receive stable props
+- Memoize expensive computations with `useMemo`
+- Memoize callback functions with `useCallback` when passed to memoized children
+
+### Lazy Loading
+- Lazy load heavy components or components not immediately visible
+- Use `React.lazy()` with `Suspense` for code splitting
+
+### Rendering Optimization
+- Avoid creating new objects/arrays in render without memoization
+- Extract static content outside component if possible
+- Use keys properly in lists
+
+## Accessibility
+
+### Semantic HTML
+- Use appropriate semantic HTML elements
+- Use ARIA labels when semantic HTML isn't sufficient
+- Ensure proper heading hierarchy
+
+### Keyboard Navigation
+- All interactive elements should be keyboard accessible
+- Provide visible focus indicators
+- Handle keyboard events appropriately
+
+### Screen Readers
+- Provide meaningful ARIA labels
+- Use ARIA live regions for dynamic content
+- Ensure proper role attributes
+
+## Testing Considerations
+
+### Component Testability
+- Keep components pure and testable
+- Extract business logic into hooks or utilities when possible
+- Make components accept all dependencies as props for easier testing
+
+### Component Structure for Testing
+- Use data-testid attributes for testing (sparingly)
+- Ensure components can be tested in isolation
+- Mock external dependencies appropriately
+
+## Common Patterns
+
+### Controlled vs. Uncontrolled Components
+- Prefer controlled components when state needs to be managed externally
+- Use uncontrolled components for simple forms with local state
+- Support both patterns when appropriate
+
+### Error Boundaries
+- Use error boundaries for component trees that might fail
+- Display fallback UI for error states
+- Log errors appropriately
+
+### Loading States
+- Always handle loading states in async components
+- Provide skeleton loaders or spinners
+- Handle empty states gracefully
+
+## Component Organization in Folders
+
+### Feature-Based Organization
+- Group related components in feature folders if needed
+- Keep feature components together with their related utilities
+
+### Shared vs. Feature Components
+- Place truly reusable components in `src/components/`
+- Place feature-specific components in appropriate locations
+- Extract common patterns into shared components when used 3+ times
+
+## Anti-Patterns to Avoid
+
+❌ **Don't** create components with too many responsibilities
+❌ **Don't** use inline styles (use Tailwind classes)
+❌ **Don't** mutate props directly
+❌ **Don't** use default exports for components (prefer named exports)
+❌ **Don't** create unnecessary wrapper components
+❌ **Don't** ignore accessibility requirements
+❌ **Don't** forget to handle loading and error states
+❌ **Don't** create deeply nested component hierarchies
+
+## When Creating New Components
+
+1. Check if similar component already exists
+2. Determine if component should be shared or feature-specific
+3. Define clear Props interface
+4. Implement with proper TypeScript types
+5. Add proper styling with Tailwind
+6. Ensure accessibility compliance
+7. Handle loading/error/empty states
+8. Add JSDoc comments if complex
+9. Test component in isolation
+10. Update relevant documentation
+

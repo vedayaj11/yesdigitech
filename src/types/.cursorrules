@@ -1,0 +1,493 @@
+# Types Folder - Specific Rules
+
+This file supplements the repository-level rules with type-specific guidelines for the `src/types/` directory.
+
+## Type File Structure
+
+Type definition files should follow this structure:
+
+```typescript
+// 1. Imports from other type files (if needed)
+import type { BaseType } from "./base";
+
+// 2. Domain-specific types
+export interface DomainEntity {
+  id: string;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// 3. Request/Response types
+export interface CreateEntityRequest {
+  name: string;
+  description?: string;
+}
+
+export interface CreateEntityResponse extends DomainEntity {
+  // Additional response-specific fields
+}
+
+// 4. Utility types
+export type EntityStatus = "active" | "inactive" | "pending";
+
+// 5. Type guards
+export const isEntity = (obj: unknown): obj is DomainEntity => {
+  return (
+    typeof obj === "object" &&
+    obj !== null &&
+    "id" in obj &&
+    "name" in obj
+  );
+};
+```
+
+## Type vs. Interface
+
+### When to Use `interface`
+
+Use `interface` for:
+- Object shapes that might be extended
+- Public API contracts
+- Component props
+- Service request/response types
+
+```typescript
+// ✅ Good - Interface for extensible object shape
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+}
+
+export interface AdminUser extends User {
+  permissions: string[];
+}
+```
+
+### When to Use `type`
+
+Use `type` for:
+- Union types
+- Intersection types
+- Type aliases
+- Mapped types
+- Conditional types
+- Tuple types
+
+```typescript
+// ✅ Good - Type for union
+export type UserRole = "admin" | "user" | "guest";
+
+// ✅ Good - Type for intersection
+export type AuthenticatedUser = User & { token: string };
+
+// ✅ Good - Type for mapped type
+export type UserWithId<T> = {
+  [K in keyof T]: T[K];
+} & { id: string };
+```
+
+## Naming Conventions
+
+### Interface Names
+- Use PascalCase
+- Use descriptive names (nouns)
+- Examples:
+  - ✅ `User`, `Product`, `Service`
+  - ❌ `user`, `product_type`, `IUser`, `UserType`
+
+### Type Names
+- Use PascalCase
+- Use descriptive names
+- Examples:
+  - ✅ `UserRole`, `ProductType`, `ApiResponse`
+  - ❌ `userRole`, `product_type`, `ApiResponseType`
+
+### Generic Type Parameters
+- Use single uppercase letters: `T`, `K`, `V`, `P`, `R`
+- Use descriptive names for constraints: `TEntity`, `TKey`, `TValue`
+
+```typescript
+// ✅ Good
+export interface Repository<T> {
+  find(id: string): Promise<T | null>;
+  save(entity: T): Promise<T>;
+}
+
+// ✅ Good - Descriptive generic name when needed
+export interface ApiResponse<TData> {
+  data: TData;
+  status: number;
+}
+```
+
+## Type Organization
+
+### Group Related Types
+
+Keep related types together in the same file:
+
+```typescript
+// types/index.ts
+export interface User {
+  id: string;
+  email: string;
+}
+
+export interface CreateUserRequest {
+  email: string;
+  name: string;
+}
+
+export interface UpdateUserRequest {
+  name?: string;
+  email?: string;
+}
+
+export type UserRole = "admin" | "user";
+```
+
+### Separate by Domain
+
+Create separate files for different domains:
+
+- `types/index.ts` - Main types export
+- `types/user.ts` - User-related types
+- `types/product.ts` - Product-related types
+
+## Common Type Patterns
+
+### Request/Response Types
+
+```typescript
+// Base request type
+export interface BaseRequest {
+  // Common request fields
+}
+
+// Specific request types
+export interface CreateUserRequest extends BaseRequest {
+  email: string;
+  name: string;
+}
+
+export interface UpdateUserRequest extends BaseRequest {
+  id: string;
+  name?: string;
+  email?: string;
+}
+
+// Response types
+export interface ApiResponse<T> {
+  data: T;
+  message?: string;
+  success: boolean;
+}
+
+export interface ErrorResponse {
+  error: string;
+  message: string;
+  statusCode: number;
+}
+```
+
+### Entity Types
+
+```typescript
+// Base entity with common fields
+export interface BaseEntity {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// Specific entity extending base
+export interface User extends BaseEntity {
+  email: string;
+  name: string;
+  role: UserRole;
+}
+
+// Entity with relations
+export interface UserWithProducts extends User {
+  products: Product[];
+}
+```
+
+### Component Props Types
+
+```typescript
+// Base component props
+export interface BaseComponentProps {
+  className?: string;
+  children?: React.ReactNode;
+}
+
+// Specific component props
+export interface ButtonProps extends BaseComponentProps {
+  variant?: "default" | "outline" | "ghost";
+  size?: "sm" | "md" | "lg";
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  disabled?: boolean;
+}
+```
+
+### Utility Types
+
+```typescript
+// Make all fields optional
+export type PartialUser = Partial<User>;
+
+// Make all fields required
+export type RequiredUser = Required<User>;
+
+// Pick specific fields
+export type UserSummary = Pick<User, "id" | "name" | "email">;
+
+// Omit specific fields
+export type UserWithoutId = Omit<User, "id">;
+
+// Make specific fields optional
+export type UserUpdate = Partial<Pick<User, "name" | "email">> & {
+  id: string;
+};
+```
+
+## Type Guards
+
+### Creating Type Guards
+
+```typescript
+// Type guard function
+export const isUser = (obj: unknown): obj is User => {
+  return (
+    typeof obj === "object" &&
+    obj !== null &&
+    "id" in obj &&
+    "email" in obj &&
+    "name" in obj
+  );
+};
+
+// Usage
+if (isUser(data)) {
+  // TypeScript knows data is User here
+  console.log(data.email);
+}
+```
+
+### Discriminated Unions
+
+```typescript
+// Discriminated union for better type narrowing
+export type Message =
+  | { type: "text"; content: string }
+  | { type: "image"; url: string; alt: string }
+  | { type: "file"; filename: string; size: number };
+
+// Type guard for discriminated union
+export const isTextMessage = (message: Message): message is Extract<Message, { type: "text" }> => {
+  return message.type === "text";
+};
+```
+
+## Const Assertions
+
+### Using `as const`
+
+```typescript
+// ✅ Good - Const assertion for literal types
+export const USER_ROLES = ["admin", "user", "guest"] as const;
+export type UserRole = typeof USER_ROLES[number]; // "admin" | "user" | "guest"
+
+// ✅ Good - Const assertion for object literals
+export const STATUS_CODES = {
+  OK: 200,
+  NOT_FOUND: 404,
+  ERROR: 500,
+} as const;
+
+export type StatusCode = typeof STATUS_CODES[keyof typeof STATUS_CODES]; // 200 | 404 | 500
+```
+
+## Generics
+
+### Generic Interfaces
+
+```typescript
+// Generic repository interface
+export interface Repository<TEntity> {
+  find(id: string): Promise<TEntity | null>;
+  findAll(): Promise<TEntity[]>;
+  save(entity: TEntity): Promise<TEntity>;
+  delete(id: string): Promise<void>;
+}
+
+// Usage
+export type UserRepository = Repository<User>;
+```
+
+### Generic Types with Constraints
+
+```typescript
+// Generic with constraint
+export interface ApiResponse<TData extends BaseEntity> {
+  data: TData;
+  status: number;
+}
+
+// Multiple type parameters
+export interface KeyValuePair<TKey extends string, TValue> {
+  key: TKey;
+  value: TValue;
+}
+```
+
+## Type Documentation
+
+### JSDoc Comments
+
+Document complex types:
+
+```typescript
+/**
+ * Represents a user in the system.
+ * 
+ * @property id - Unique identifier for the user
+ * @property email - User's email address (must be unique)
+ * @property name - User's display name
+ * @property role - User's role in the system
+ */
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+  role: UserRole;
+}
+```
+
+## Best Practices
+
+✅ **Do**:
+- Use descriptive names for types
+- Group related types together
+- Use interfaces for extensible object shapes
+- Use types for unions, intersections, and aliases
+- Create type guards for runtime type checking
+- Use const assertions for literal types
+- Document complex types
+- Export types that are used in multiple files
+- Use generic types for reusable patterns
+
+❌ **Don't**:
+- Use `any` types (use `unknown` if needed)
+- Prefix interfaces with `I` (e.g., `IUser`)
+- Mix concerns in a single type file
+- Create overly complex generic types
+- Use type assertions without proper guards
+- Export types that are only used internally
+- Forget to handle nullable/undefined cases
+- Create types that duplicate existing ones
+
+## Common Anti-Patterns
+
+```typescript
+// ❌ Bad - Using any
+export interface ApiResponse {
+  data: any;
+}
+
+// ✅ Good - Using generic
+export interface ApiResponse<T> {
+  data: T;
+}
+
+// ❌ Bad - Interface prefix
+export interface IUser {
+  // ...
+}
+
+// ✅ Good - No prefix
+export interface User {
+  // ...
+}
+
+// ❌ Bad - Overly complex union
+export type Complex = string | number | boolean | object | Array<any>;
+
+// ✅ Good - More specific types
+export type Primitive = string | number | boolean;
+export type ComplexValue = Primitive | object | Primitive[];
+```
+
+## Type Safety Patterns
+
+### Strict Null Checks
+
+```typescript
+// Handle nullable values explicitly
+export interface User {
+  id: string;
+  email: string;
+  avatarUrl?: string | null; // Explicit nullable
+}
+
+// Use non-null assertion only when certain
+export const getUserName = (user: User): string => {
+  return user.name; // TypeScript will warn if name might be undefined
+};
+```
+
+### Type Narrowing
+
+```typescript
+// Use type guards for narrowing
+export const processMessage = (message: unknown) => {
+  if (isTextMessage(message)) {
+    // TypeScript knows message is text message here
+    console.log(message.content);
+  }
+};
+```
+
+## Integration with Components and Services
+
+### Component Props
+
+```typescript
+// types/index.ts
+export interface ComponentProps {
+  // Props definition
+}
+
+// component.tsx
+import type { ComponentProps } from "../types";
+
+export const Component: React.FC<ComponentProps> = (props) => {
+  // Implementation
+};
+```
+
+### Service Types
+
+```typescript
+// types/index.ts
+export interface ServiceRequest {
+  // Request definition
+}
+
+export interface ServiceResponse {
+  // Response definition
+}
+
+// service.ts
+import type { ServiceRequest, ServiceResponse } from "../types";
+
+export const serviceFunction = async (
+  request: ServiceRequest
+): Promise<ServiceResponse> => {
+  // Implementation
+};
+```
+
