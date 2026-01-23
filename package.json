@@ -10,6 +10,7 @@
     "react-scripts": "5.0.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.57.0",
     "@types/node": "^18.19.0",
     "@types/react": "^18.2.43",
     "@types/react-dom": "^18.2.17",
@@ -22,6 +23,12 @@
     "start": "SKIP_PREFLIGHT_CHECK=true ESLINT_NO_DEV_ERRORS=true react-scripts start",
     "build": "SKIP_PREFLIGHT_CHECK=true react-scripts build",
     "test": "react-scripts test",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:debug": "playwright test --debug",
+    "test:e2e:report": "playwright show-report",
+    "test:e2e:codegen": "playwright codegen http://localhost:3000",
     "eject": "react-scripts eject",
     "postinstall": "node scripts/fix-ajv.js"
   },
