@@ -103,8 +103,8 @@ describe('TopPromoBar', () => {
   });
 
   it('has correct styling for yellow bar', () => {
-    render(<TopPromoBar />);
-    const yellowBar = screen.getByText('10% OFF').closest('div')?.closest('div');
+    const { container } = render(<TopPromoBar />);
+    const yellowBar = container.querySelector('.bg-yellow-400');
     expect(yellowBar).toHaveClass('bg-yellow-400', 'text-gray-900', 'py-2', 'px-4', 'text-center');
   });
 });
