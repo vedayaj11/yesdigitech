@@ -125,10 +125,23 @@ import type { Data } from "../types";
 - Test with screen readers when implementing new features
 
 ### Testing Considerations
+
+**Testing Strategy:**
+- Follow the comprehensive testing guidelines in `docs/TESTING_GUIDELINES.md`
+- Use **Playwright** for web application E2E testing
+- Use **Maestro** for mobile app testing (when applicable)
 - Write unit tests for utility functions
 - Write component tests using React Testing Library (if configured)
 - Test error states and edge cases
 - Ensure components are accessible and keyboard navigable
+
+**Key Testing Practices:**
+- Use Page Object Model pattern for Playwright tests
+- Use data-testid attributes for reliable element selection
+- Organize tests by user flows and features
+- Write tests that test user behavior, not implementation details
+- Maintain test data in centralized fixtures
+- Run tests in CI/CD pipeline before merging PRs
 
 ### API Integration (if applicable)
 - All API calls should be in service files under `src/services/`
@@ -170,10 +183,45 @@ import type { Data } from "../types";
 - Reference issue numbers in commit messages when applicable
 
 ## Documentation
+
+### Project Documentation Reference
+
+All project documentation is located in the `docs/` folder. Refer to these documents for detailed guidelines:
+
+#### Development Process
+- **`docs/REQUIREMENT_TO_PR_BREAKDOWN_PROCESS.md`**: Complete process for breaking down requirements into PR-level tasks. Use this methodology when planning new features or projects.
+
+#### Testing
+- **`docs/TESTING_GUIDELINES.md`**: Comprehensive testing strategy including:
+  - Playwright setup and best practices for web E2E testing
+  - Maestro setup and best practices for mobile app testing
+  - Test organization, coverage strategy, and CI/CD integration
+
+#### Code Quality & Standards
+- **`docs/COMMIT_GUIDELINES.md`**: Commit message conventions and best practices
+- **`docs/CONTRIBUTOR_PROCESS.md`**: Complete contributor workflow and process
+- **`docs/PR_REVIEW_PROCESS.md`**: PR review guidelines and checklist
+- **`docs/PR_REVIEW_QUICK_REFERENCE.md`**: Quick reference for PR reviews
+
+#### Design & Development
+- **`docs/DESIGN_TO_DEVELOPMENT_GUIDELINES.md`**: Process for converting Figma designs to code, asset extraction, and component planning
+
+#### Feature Documentation
+- **`docs/feature_docs/REQUIREMENT_TEMPLATE.md`**: Template for creating requirement documents
+- **`docs/feature_docs/PR_TEMPLATE.md`**: Template for PR descriptions
+
+#### Cursor Rules
+- **`docs/CURSOR_RULES.md`**: Detailed Cursor IDE rules and guidelines
+- **`docs/CURSOR_RULES_QUICK_REFERENCE.md`**: Quick reference for Cursor rules
+- **`docs/ORGANIZATION_LEVEL_RULES.md`**: Organization-level coding standards
+
+### Documentation Best Practices
 - Update README.md when adding new features or changing setup
 - Document complex components and utilities with JSDoc comments
 - Keep API documentation up to date
 - Document environment variables and configuration changes
+- Follow the requirement-to-PR breakdown process for new features
+- Write tests following the testing guidelines (Playwright for web, Maestro for mobile)
 
 ## Build and Deployment
 - Run `npm run build` to test production builds locally
