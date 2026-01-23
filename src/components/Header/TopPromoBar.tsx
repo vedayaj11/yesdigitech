@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 interface TopPromoBarProps {
   /** Initial countdown time in seconds (default: 24 hours) */
@@ -12,21 +12,36 @@ export const TopPromoBar: React.FC<TopPromoBarProps> = ({
   hideOnMobile = true,
 }) => {
   const [timeRemaining, setTimeRemaining] = useState<number>(initialTimeSeconds);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
+    // Reset timer when initialTimeSeconds changes
+    setTimeRemaining(initialTimeSeconds);
+
     // Countdown timer - decrements every second
-    const timer = setInterval(() => {
+    timerRef.current = setInterval(() => {
       setTimeRemaining((prevTime) => {
         if (prevTime <= 0) {
-          clearInterval(timer);
           return 0;
         }
         return prevTime - 1;
       });
     }, 1000);
 
-    return () => clearInterval(timer);
-  }, []);
+    return () => {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+      }
+    };
+  }, [initialTimeSeconds]);
+
+  // Stop timer when it reaches 0
+  useEffect(() => {
+    if (timeRemaining <= 0 && timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  }, [timeRemaining]);
 
   // Format time as HH:MM:SS
   const formatTime = (seconds: number): string => {
