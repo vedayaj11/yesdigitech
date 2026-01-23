@@ -16,8 +16,7 @@ const Contact: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // eslint-disable-next-line no-console
-    console.log('Form submitted:', formData);
+    // TODO: Implement actual form submission logic
     // Handle form submission
   };
 

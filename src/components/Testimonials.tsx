@@ -3,7 +3,7 @@ import React from 'react';
 const testimonials = [
   {
     quote:
-      'We work systematically to integrated corporate responsibility in our core business and make our expertise available for the benefit',
+      'We work systematically to integrate corporate responsibility in our core business and make our expertise available for the benefit',
     name: 'Sylvia',
     role: 'CEO, Franklin Agency',
     avatar: '👩‍💼',
