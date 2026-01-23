@@ -20,7 +20,7 @@ const Header: React.FC = () => {
   ];
 
   return (
-    <header 
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled ? 'bg-white shadow-md py-3' : 'bg-transparent py-5'
       }`}
@@ -29,9 +29,9 @@ const Header: React.FC = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a href="#home" className="flex-shrink-0">
-            <img 
-              src="/assets/images/document_page_1_yes_digitech___homepage_nav_bar_logo_fill_0.png" 
-              alt="YesDigitech" 
+            <img
+              src="/assets/images/document_page_1_yes_digitech___homepage_nav_bar_logo_fill_0.png"
+              alt="YesDigitech"
               className="h-12 w-auto"
             />
           </a>
@@ -47,10 +47,7 @@ const Header: React.FC = () => {
                 {link.name}
               </a>
             ))}
-            <a
-              href="#contact"
-              className="btn-primary"
-            >
+            <a href="#contact" className="btn-primary">
               Get Started
             </a>
           </div>
@@ -61,11 +58,26 @@ const Header: React.FC = () => {
             className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
             aria-label="Toggle menu"
           >
-            <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              className="w-6 h-6 text-gray-700"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
               {isMobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
               ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
               )}
             </svg>
           </button>

@@ -2,10 +2,13 @@ import React from 'react';
 
 const Hero: React.FC = () => {
   return (
-    <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center pt-20 overflow-hidden"
+    >
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-gray-50" />
-      
+
       <div className="container-custom relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
@@ -21,8 +24,9 @@ const Hero: React.FC = () => {
                 </span>
               </h1>
               <p className="text-gray-600 text-lg max-w-lg">
-                We help businesses grow through strategic digital marketing, 
-                innovative web solutions, and data-driven campaigns that deliver results.
+                We help businesses grow through strategic digital marketing,
+                innovative web solutions, and data-driven campaigns that deliver
+                results.
               </p>
             </div>
 
@@ -56,10 +60,11 @@ const Hero: React.FC = () => {
           <div className="relative">
             {/* Gradient Circle Background */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div 
+              <div
                 className="w-[500px] h-[500px] rounded-full"
                 style={{
-                  background: 'linear-gradient(135deg, #f8b4d9 0%, #c4b5fd 30%, #93c5fd 60%, #6366f1 100%)',
+                  background:
+                    'linear-gradient(135deg, #f8b4d9 0%, #c4b5fd 30%, #93c5fd 60%, #6366f1 100%)',
                   filter: 'blur(0px)',
                 }}
               />
@@ -75,14 +80,24 @@ const Hero: React.FC = () => {
             </div>
 
             {/* Floating Badges */}
-            <div className="absolute top-16 left-0 badge animate-bounce" style={{ animationDuration: '3s' }}>
+            <div
+              className="absolute top-16 left-0 badge animate-bounce"
+              style={{ animationDuration: '3s' }}
+            >
               <span className="text-coral-500">⭐</span>
-              <span className="text-gray-800 font-semibold">Satisfactory Result</span>
+              <span className="text-gray-800 font-semibold">
+                Satisfactory Result
+              </span>
             </div>
 
-            <div className="absolute top-1/2 right-0 badge animate-bounce" style={{ animationDuration: '3.5s', animationDelay: '0.5s' }}>
+            <div
+              className="absolute top-1/2 right-0 badge animate-bounce"
+              style={{ animationDuration: '3.5s', animationDelay: '0.5s' }}
+            >
               <span className="text-primary-500">⚡</span>
-              <span className="text-gray-800 font-semibold">Fast & Responsive</span>
+              <span className="text-gray-800 font-semibold">
+                Fast & Responsive
+              </span>
             </div>
 
             {/* Engagement Card */}
@@ -115,9 +130,12 @@ const Hero: React.FC = () => {
                   </span>
                 </div>
                 <div>
-                  <h4 className="font-bold text-gray-900">Engagement Strategies</h4>
+                  <h4 className="font-bold text-gray-900">
+                    Engagement Strategies
+                  </h4>
                   <p className="text-sm text-gray-600">
-                    80% of our customers order again because we really provide insight
+                    80% of our customers order again because we really provide
+                    insight
                   </p>
                 </div>
               </div>

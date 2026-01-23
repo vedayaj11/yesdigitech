@@ -13,10 +13,11 @@ const DesignReference: React.FC = () => {
         alt="Figma Design Reference"
         className="w-full h-auto rounded border border-gray-300"
       />
-      <p className="text-xs text-gray-500 mt-2">Full page design (1380x946px)</p>
+      <p className="text-xs text-gray-500 mt-2">
+        Full page design (1380x946px)
+      </p>
     </div>
   );
 };
 
 export default DesignReference;
-

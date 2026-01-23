@@ -9,7 +9,9 @@ const DesignLayout: React.FC = () => {
     <div className="w-full">
       {/* Full Page Design - Main Reference */}
       <div className="mb-8">
-        <h2 className="text-2xl font-bold mb-4 text-center">Full Page Design Reference</h2>
+        <h2 className="text-2xl font-bold mb-4 text-center">
+          Full Page Design Reference
+        </h2>
         <img
           src="/assets/images/document_page_1_yes_digitech___homepage___revision_1_screenshot_2025_08_09_at_12_18_00_am_1_fill_0.png"
           alt="Full Page Design - YesDigitech Homepage"
@@ -42,4 +44,3 @@ const DesignLayout: React.FC = () => {
 };
 
 export default DesignLayout;
-
