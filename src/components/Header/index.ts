@@ -1,0 +1,1 @@
+export { TopPromoBar } from './TopPromoBar';
