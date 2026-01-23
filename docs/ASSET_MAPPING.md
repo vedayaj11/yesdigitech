@@ -197,9 +197,9 @@ All images have been extracted from Figma and organized in the `public/assets/im
 |----------|-------|----------|
 | Logos | 2 | `public/assets/images/` |
 | Screenshots | 12 | `public/assets/images/` |
-| Backgrounds | 4 | `public/assets/images/` |
+| Backgrounds | 3 | `public/assets/images/` |
 | Product Images | 8 | `public/assets/images/` |
-| **Total** | **26** | - |
+| **Total** | **25** | - |
 
 ### Key Images
 
@@ -363,6 +363,7 @@ Use Tailwind's responsive prefixes to adapt designs across breakpoints:
 
 - **Last Updated**: 2026-01-23
 - **Design Version**: Based on Figma file bYaAoAiUI7U9RjxLb9WW0W
+- **Design Extracted**: 2026-01-21
 - **Design URL**: https://www.figma.com/design/bYaAoAiUI7U9RjxLb9WW0W/YesDigitech?node-id=54-11
 
 ---
@@ -372,7 +373,7 @@ Use Tailwind's responsive prefixes to adapt designs across breakpoints:
 - **Figma Design**: [YesDigitech Design File](https://www.figma.com/design/bYaAoAiUI7U9RjxLb9WW0W/YesDigitech?node-id=54-11)
 - **Tailwind CSS Docs**: https://tailwindcss.com/docs
 - **Inter Font**: https://fonts.google.com/specimen/Inter
-- **Design Metadata**: `/public/design-metadata.json`
+- **Design Metadata**: `public/design-metadata.json`
 
 ---
 
